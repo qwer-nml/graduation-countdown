@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>졸업까지</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;
+ background:#fff;color:#171717;
+ font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;
+}
+main{width:min(900px,100%);text-align:center;padding:clamp(24px,5vw,58px) clamp(14px,4vw,42px)}
+.eyebrow{font-size:11px;letter-spacing:.24em;color:#999;font-weight:600}
+h1{margin:18px 0 10px;font-size:clamp(34px,7vw,58px);font-weight:700;letter-spacing:-.06em}
+.target{font-size:clamp(13px,2vw,16px);color:#777;letter-spacing:.04em}
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,18px);margin:clamp(36px,7vw,64px) 0 30px}
+.unit{padding:clamp(16px,3vw,26px) 5px;border:1px solid #ededed;border-radius:16px;background:#fff;box-shadow:0 5px 22px rgba(0,0,0,.035);min-width:0}
+.value{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(25px,6vw,58px);font-weight:650;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:#111;white-space:nowrap}
+.label{margin-top:13px;font-size:11px;letter-spacing:.18em;color:#999;font-weight:600}
+.note{font-size:12px;color:#aaa;letter-spacing:.04em}
+.done{display:none;margin:48px 0;font-size:clamp(25px,5vw,40px);font-weight:700}
+@media(max-width:560px){.timer{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.unit{padding:20px 4px}.value{font-size:clamp(30px,9vw,48px)}}
+</style>
+</head>
+<body>
+<main>
+ <div class="eyebrow">D-DAY COUNTDOWN</div>
+ <h1>졸업까지</h1>
+ <div class="target">2027년 1월 5일 오전 9시 · 한국 시간</div>
+ <section class="timer" id="timer" aria-label="졸업까지 남은 시간">
+  <div class="unit"><div class="value" id="days">000</div><div class="label">일</div></div>
+  <div class="unit"><div class="value" id="hours">00</div><div class="label">시</div></div>
+  <div class="unit"><div class="value" id="minutes">00</div><div class="label">분</div></div>
+  <div class="unit"><div class="value" id="seconds">00.00</div><div class="label">초</div></div>
+ </section>
+ <div class="done" id="done">졸업을 축하합니다!</div>
+ <div class="note" id="clock">현재 시간 확인 중…</div>
+</main>
+<script>
+const target = new Date("2027-01-05T09:00:00+09:00").getTime();
+const $ = id => document.getElementById(id);
+function update(){
+ const remaining = Math.max(0, target - Date.now());
+ const totalSeconds = remaining / 1000;
+ const whole = Math.floor(totalSeconds);
+ $("days").textContent = String(Math.floor(whole / 86400)).padStart(3,"0");
+ $("hours").textContent = String(Math.floor(whole % 86400 / 3600)).padStart(2,"0");
+ $("minutes").textContent = String(Math.floor(whole % 3600 / 60)).padStart(2,"0");
+ const seconds = totalSeconds % 60;
+ $("seconds").textContent = seconds.toFixed(2).padStart(5,"0");
+ $("clock").textContent = new Intl.DateTimeFormat("ko-KR",{dateStyle:"medium",timeStyle:"medium",timeZone:"Asia/Seoul"}).format(new Date());
+ if(remaining <= 0){$("timer").style.display="none";$("done").style.display="block";return;}
+ requestAnimationFrame(update);
+}
+update();
+</script>
+</body>
+</html>
